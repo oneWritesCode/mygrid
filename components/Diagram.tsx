@@ -1,6 +1,13 @@
 "use client";
 import { toPng } from "html-to-image";
-import { Handle, MarkerType, Position, ReactFlow, type Node, type NodeProps } from "@xyflow/react";
+import {
+  Handle,
+  MarkerType,
+  Position,
+  ReactFlow,
+  type Node,
+  type NodeProps,
+} from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { layout } from "../lib/layout";
 import type { Process } from "../lib/schema";
@@ -13,8 +20,18 @@ function Step({ data }: NodeProps<StepNode>) {
   const inset = type === "task" ? 0 : type === "gateway" ? 32 : 40;
   return (
     <div className="relative flex h-20 w-36 items-center justify-center text-center text-sm leading-tight text-stone-900">
-      <Handle type="target" position={Position.Left} className="opacity-0" style={{ left: inset }} />
-      <Handle id="in-below" type="target" position={Position.Bottom} className="opacity-0" />
+      <Handle
+        type="target"
+        position={Position.Left}
+        className="opacity-0"
+        style={{ left: inset }}
+      />
+      <Handle
+        id="in-below"
+        type="target"
+        position={Position.Bottom}
+        className="opacity-0"
+      />
       {type === "task" && (
         <div className="w-full cursor-pointer rounded-xl border-2 border-stone-900 bg-violet-100 p-2 shadow-[3px_3px_0_#1c1917] transition hover:-translate-y-0.5 hover:bg-violet-200">
           <div className="font-medium">{label}</div>
@@ -32,8 +49,18 @@ function Step({ data }: NodeProps<StepNode>) {
           {label}
         </div>
       )}
-      <Handle type="source" position={Position.Right} className="opacity-0" style={{ right: inset }} />
-      <Handle id="out-below" type="source" position={Position.Bottom} className="opacity-0" />
+      <Handle
+        type="source"
+        position={Position.Right}
+        className="opacity-0"
+        style={{ right: inset }}
+      />
+      <Handle
+        id="out-below"
+        type="source"
+        position={Position.Bottom}
+        className="opacity-0"
+      />
     </div>
   );
 }
@@ -51,7 +78,11 @@ export async function exportPng(process: Process) {
     height,
     pixelRatio: 2,
     backgroundColor: "#ffffff",
-    style: { width: `${width}px`, height: `${height}px`, transform: "translate(60px, 60px) scale(1)" },
+    style: {
+      width: `${width}px`,
+      height: `${height}px`,
+      transform: "translate(60px, 60px) scale(1)",
+    },
   });
   const link = document.createElement("a");
   link.href = url;
@@ -59,7 +90,13 @@ export async function exportPng(process: Process) {
   link.click();
 }
 
-export default function Diagram({ process, onTask }: { process: Process; onTask: (id: string) => void }) {
+export default function Diagram({
+  process,
+  onTask,
+}: {
+  process: Process;
+  onTask: (id: string) => void;
+}) {
   const position = layout(process);
   // An edge that skips columns on one row, or loops back, would hide behind steps: route it underneath.
   const below = (e: Process["edges"][number]) => {
@@ -69,7 +106,13 @@ export default function Diagram({ process, onTask }: { process: Process; onTask:
   return (
     <div className="h-full w-full text-stone-900">
       <ReactFlow
-        nodes={process.nodes.map((n) => ({ id: n.id, type: "step", position: position[n.id], data: n }))}
+        style={{ background: "transparent" }}
+        nodes={process.nodes.map((n) => ({
+          id: n.id,
+          type: "step",
+          position: position[n.id],
+          data: n,
+        }))}
         edges={process.edges.map((e, i) => ({
           id: String(i),
           source: e.from,
@@ -78,11 +121,16 @@ export default function Diagram({ process, onTask }: { process: Process; onTask:
           targetHandle: below(e) ? "in-below" : undefined,
           label: e.label,
           style: { stroke: "#1c1917", strokeWidth: 2.5 },
-          labelStyle: { fontSize: 14, fontWeight: 700 },
+          labelStyle: { fontSize: 14, fontWeight: 700, fill: "#1c1917" },
           labelBgStyle: { fill: "#fde68a" },
           labelBgPadding: [8, 4],
           type: "smoothstep",
-          markerEnd: { type: MarkerType.ArrowClosed, color: "#1c1917", width: 18, height: 18 },
+          markerEnd: {
+            type: MarkerType.ArrowClosed,
+            color: "#1c1917",
+            width: 18,
+            height: 18,
+          },
         }))}
         nodeTypes={nodeTypes}
         onNodeClick={(_, n) => {
@@ -92,7 +140,11 @@ export default function Diagram({ process, onTask }: { process: Process; onTask:
         nodesConnectable={false}
         fitView
         // Phones: open zoomed on the first steps; swipe for the rest.
-        fitViewOptions={window.innerWidth < 640 ? { nodes: process.nodes.slice(0, 2) } : { padding: 0.05, maxZoom: 1.4 }}
+        fitViewOptions={
+          window.innerWidth < 640
+            ? { nodes: process.nodes.slice(0, 2) }
+            : { padding: 0.05, maxZoom: 1.4 }
+        }
         minZoom={0.2}
       />
     </div>

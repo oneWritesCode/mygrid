@@ -8,7 +8,7 @@ export default function PixelReveal() {
   useEffect(() => {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
-    const size = 16;
+    const size = 8;
     canvas.width = canvas.clientWidth;
     canvas.height = canvas.clientHeight;
     ctx.fillStyle = "#1c1917";
