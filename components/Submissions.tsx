@@ -22,7 +22,7 @@ export function saveSubmission(title: string, submission: Submission) {
 // Mounted only after a tab click, so localStorage is always available.
 export default function Submissions() {
   const [rows, setRows] = useState(readAll);
-  if (!rows.length) return <p>No submissions yet.</p>;
+  if (!rows.length) return <p className="rounded-2xl border-2 border-dashed border-stone-400 p-8 text-center">No submissions yet.</p>;
 
   const counts: Record<string, number> = {};
   for (const r of rows) {
@@ -37,14 +37,15 @@ export default function Submissions() {
 
   return (
     <div className="space-y-4">
-      <ul className="flex flex-wrap gap-2 text-sm">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {Object.entries(counts).map(([name, count]) => (
-          <li key={name} className="rounded border px-3 py-1">
-            {name} <b>{count}</b>
+          <li key={name} className="rounded-2xl border-2 border-stone-900 bg-lime-200 p-3 text-sm">
+            <b className="block text-4xl font-black">{count}</b>
+            {name}
           </li>
         ))}
       </ul>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto rounded-2xl border-2 border-stone-900 bg-white">
         <table className="w-full text-left text-sm">
           <thead>
             <tr>
@@ -65,7 +66,7 @@ export default function Submissions() {
           </tbody>
         </table>
       </div>
-      <button onClick={clear} className="rounded border px-4 py-2">Clear</button>
+      <button onClick={clear} className="rounded-full border-2 border-stone-900 bg-white px-6 py-2 font-bold">Clear</button>
     </div>
   );
 }

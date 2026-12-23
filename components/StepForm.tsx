@@ -7,7 +7,7 @@ type Props = { title: string; task: string; fields: Field[] };
 
 export default function StepForm({ title, task, fields }: Props) {
   const [message, setMessage] = useState("");
-  const input = "w-full rounded border p-2";
+  const input = "mt-1 w-full rounded-lg border-2 border-stone-900 bg-white p-2";
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,8 +29,8 @@ export default function StepForm({ title, task, fields }: Props) {
   }
 
   return (
-    <form onSubmit={submit} onChange={() => setMessage("")} className="space-y-3 rounded-lg border p-4">
-      <h2 className="font-semibold">{task}</h2>
+    <form onSubmit={submit} onChange={() => setMessage("")} className="space-y-3 rounded-2xl border-2 border-stone-900 bg-white p-5 shadow-[5px_5px_0_#7c3aed]">
+      <h2 className="text-xl font-black">{task}</h2>
       {fields.length === 0 && <p className="text-sm">No fields for this step.</p>}
       {fields.map((f) => (
         <label key={f.name} className="block text-sm">
@@ -52,8 +52,8 @@ export default function StepForm({ title, task, fields }: Props) {
           )}
         </label>
       ))}
-      <button className="rounded bg-indigo-600 px-4 py-2 text-white">Submit</button>
-      {message && <p role="status" className="text-sm">{message}</p>}
+      <button className="rounded-full border-2 border-stone-900 bg-lime-300 px-6 py-2 font-bold">Submit</button>
+      {message && <p role="status" className="rounded-lg bg-stone-100 p-2 text-sm font-semibold">{message}</p>}
     </form>
   );
 }
